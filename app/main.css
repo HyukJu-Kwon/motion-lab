@@ -3131,3 +3131,39 @@ dialog button {
   color: var(--accent) !important;
   border-color: color-mix(in srgb, var(--accent) 45%, transparent) !important;
 }
+.demo-stage {
+  position: fixed;
+  inset: 0;
+  background: transparent;
+}
+.demo-stage .views {
+  position: absolute;
+  inset: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+.demo-stage .view {
+  border: 0 !important;
+  border-radius: 0 !important;
+}
+.demo-stage .view-name,
+.demo-stage .view-max,
+.demo-stage .frame {
+  display: none !important;
+}
+.demo-tag {
+  position: absolute;
+  left: 50%;
+  bottom: 14px;
+  transform: translateX(-50%);
+  font: 500 12px/1 var(--mono,ui-monospace);
+  letter-spacing: .04em;
+  color: rgba(244, 241, 234, .55);
+  background: rgba(5, 6, 12, .55);
+  border: 1px solid rgba(244, 241, 234, .12);
+  padding: 8px 13px;
+  border-radius: 99px;
+  pointer-events: none;
+  white-space: nowrap;
+}

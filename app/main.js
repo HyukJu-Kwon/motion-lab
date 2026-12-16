@@ -19672,7 +19672,7 @@ function Views(props) {
   const slots = (0, import_react2.useRef)([]);
   const reset = (0, import_react2.useRef)(() => {
   });
-  const [max, setMax] = (0, import_react2.useState)(-1);
+  const [max, setMax] = (0, import_react2.useState)(props.initialMax ?? -1);
   const [active, setActive] = (0, import_react2.useState)(1);
   const activeNow = (0, import_react2.useRef)(active);
   activeNow.current = active;
@@ -20088,8 +20088,9 @@ function Views(props) {
       for (const { cam, control, dir } of views) {
         cam.zoom = 1;
         const study = !!state.current.project.study;
-        const direction = study && cam instanceof PerspectiveCamera ? new Vector3(0.65, 0.4, 1.4) : new Vector3(...dir);
-        cam.position.copy(center).add(direction.normalize().multiplyScalar(span * (study ? 1.4 : 1.8)));
+        const fr = state.current.framing;
+        const direction = fr && cam instanceof PerspectiveCamera ? new Vector3(...fr.dir) : study && cam instanceof PerspectiveCamera ? new Vector3(0.65, 0.4, 1.4) : new Vector3(...dir);
+        cam.position.copy(center).add(direction.normalize().multiplyScalar(span * (fr && cam instanceof PerspectiveCamera ? fr.dist : study ? 1.4 : 1.8)));
         if (cam instanceof PerspectiveCamera) {
           cam.near = Math.max(1e-5, span / 5e3);
           cam.far = span * 300;
@@ -21983,6 +21984,7 @@ try {
 }
 var TRIAL = typeof location !== "undefined" && (/github\.io$/.test(location.hostname) || new URLSearchParams(location.search).has("trial"));
 var SITE = "https://hyukju-kwon.github.io/motion-lab/";
+var DEMO = typeof location !== "undefined" && new URLSearchParams(location.search).has("demo");
 var exampleTip = (name) => name.includes("\uCE74\uBA54\uB77C") ? "\uCE74\uBA54\uB77C \uC608\uC81C\uB97C \uC5F4\uC5C8\uC2B5\uB2C8\uB2E4. \u2018\uC560\uB2C8\uBA54\uC774\uC158 \uC7AC\uC0DD\u2019\uC73C\uB85C \uC90C\xB7\uC870\uB9AC\uAC1C\xB7\uC154\uD130\xB7\uD654\uBA74 \uD2F8\uD2B8\uB97C \uBCF4\uAC70\uB098, \uC870\uB9AC\uAC1C \uB9C1\xB7\uC90C \uB9C1\uC744 \uC9C1\uC811 \uB3CC\uB824 \uBCF4\uC138\uC694." : "\uD68C\uC911\uC2DC\uACC4 \uC608\uC81C\uB97C \uC5F4\uC5C8\uC2B5\uB2C8\uB2E4. \u2018\uC560\uB2C8\uBA54\uC774\uC158 \uC7AC\uC0DD\u2019\uC73C\uB85C \uC804\uC2DC\uC6A9 \uB3D9\uC791\uC744 \uBCF4\uAC70\uB098, \uAD6C\uB3D9 \uD1B1\uB2C8\uBC14\uD034\uB97C \uB3CC\uB824 \uBCF4\uC138\uC694.";
 var numeric = (v3, d2 = 2) => Number.isFinite(v3) ? v3.toFixed(d2) : "\u2013";
 function Num({ label, value, set, step = 0.1, min, max }) {
@@ -22045,7 +22047,7 @@ function App() {
   const [attachTo, setAttachTo] = (0, import_react7.useState)("");
   const [pending, setPending] = (0, import_react7.useState)(null);
   const [resume, setResume] = (0, import_react7.useState)(null);
-  const [intro, setIntro] = (0, import_react7.useState)(() => new URLSearchParams(location.search).has("intro") || !new URLSearchParams(location.search).has("ai") && (!navigator.webdriver && !/link=/.test(location.hash)));
+  const [intro, setIntro] = (0, import_react7.useState)(() => !DEMO && new URLSearchParams(location.search).has("intro") || !new URLSearchParams(location.search).has("ai") && (!navigator.webdriver && !/link=/.test(location.hash)));
   const [values, setValues] = (0, import_react7.useState)({});
   const [mode, setMode] = (0, import_react7.useState)("pose");
   const [ik, setIk] = (0, import_react7.useState)(0);
@@ -22690,6 +22692,7 @@ function App() {
     }
   });
   (0, import_react7.useEffect)(() => {
+    if (DEMO) return;
     try {
       localStorage.setItem("motionlab.dock", JSON.stringify(dock));
     } catch {
@@ -23406,6 +23409,14 @@ function App() {
     throw Error("\uBAA8\uB974\uB294 \uBA85\uB839: " + cmd);
   };
   (0, import_react7.useEffect)(() => {
+    if (!DEMO) return;
+    void loadCamera().then((w2) => {
+      open(w2);
+      setAnimT(0);
+      setTimeout(() => setPlaying(true), 400);
+    });
+  }, []);
+  (0, import_react7.useEffect)(() => {
     if (TRIAL || !aiWanted()) return;
     return startAiBridge((c2, x2) => aiExec.current(c2, x2), (s2, last) => {
       setAiState(s2);
@@ -23471,6 +23482,22 @@ function App() {
     closeWizard();
     setStatus("\uAD00\uC808\uC744 \uB9CC\uB4E4\uC5C8\uC2B5\uB2C8\uB2E4. \uC815\uC9C0 \uC0C1\uD0DC\uC5D0\uC11C \uC6C0\uC9C1\uC77C \uADF8\uB8F9\uC744 \uB04C\uAC70\uB098 \uC624\uB978\uCABD \uC2AC\uB77C\uC774\uB354\uB85C \uC6C0\uC9C1\uC5EC \uBCF4\uC138\uC694." + note);
   }
+  const viewsEl = /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(Views, { project: p2, selected: DEMO ? "" : partId, selection: DEMO ? [] : selection, joint: DEMO ? void 0 : shown, poseDrag, markers: DEMO ? [] : markers, guides: DEMO ? [] : guides, gizmo, onGizmo, onBoxSelect: (ids, op) => {
+    setJoint("");
+    setSelection((cur) => {
+      const next = op === "add" ? [.../* @__PURE__ */ new Set([...cur, ...ids])] : op === "remove" ? cur.filter((x2) => !ids.includes(x2)) : ids;
+      setPart(next.at(-1) ?? "");
+      return next;
+    });
+    setStatus(ids.length ? ids.length + "\uAC1C \uADF8\uB8F9 " + (op === "remove" ? "\uC120\uD0DD \uD574\uC81C" : "\uC120\uD0DD") + " \xB7 \uC120\uD0DD\uD55C \uAC83\uB4E4\uC740 \uC67C\uCABD \u2018\uADF8\uB8F9\u2019\uC5D0\uC11C \uD558\uB098\uB85C \uBB36\uC744 \uC218 \uC788\uC2B5\uB2C8\uB2E4" : op === "replace" ? "\uC120\uD0DD \uD574\uC81C" : "");
+  }, follow: followCam ? [typeof values[ROOT.x] === "number" ? values[ROOT.x] : 0, 0, typeof values[ROOT.z] === "number" ? values[ROOT.z] : 0] : void 0, onRender: recording ? (c2, r2) => recorder.current?.draw(c2, r2) : void 0, running, speed, debug, poses, simulation: sim, onSelect: selectPart, onAnchor: pick ? (anchor) => {
+    updateWizard({ anchor });
+    setPick(false);
+  } : void 0, onFrame, initialMax: DEMO ? 1 : void 0, framing: DEMO ? { dist: 1.05, dir: [0.55, 0.42, 1.3] } : void 0, onError: setStatus });
+  if (DEMO) return /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "demo-stage", children: [
+    viewsEl,
+    /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("div", { className: "demo-tag", children: "\uC2E4\uC81C Motion Lab \xB7 \uCE74\uBA54\uB77C \uC608\uC81C \xB7 \uB4DC\uB798\uADF8\uD574\uC11C \uB3CC\uB824 \uBCF4\uC138\uC694" })
+  ] });
   return /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)(import_jsx_runtime7.Fragment, { children: [
     intro && /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(Intro, { onStart: () => setIntro(false), onHelp: () => {
       setIntro(false);
@@ -23689,18 +23716,7 @@ function App() {
             ] }),
             /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("small", { children: pick ? "\uBDF0\uD3EC\uD2B8\uC5D0\uC11C \uAD00\uC808 \uC704\uCE58\uB97C \uD074\uB9AD\uD558\uC138\uC694." : "4\uBD84\uD560 \uBDF0 \xB7 \uB2E8\uC704 m" })
           ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(Views, { project: p2, selected: partId, selection, joint: shown, poseDrag, markers, guides, gizmo, onGizmo, onBoxSelect: (ids, op) => {
-            setJoint("");
-            setSelection((cur) => {
-              const next = op === "add" ? [.../* @__PURE__ */ new Set([...cur, ...ids])] : op === "remove" ? cur.filter((x2) => !ids.includes(x2)) : ids;
-              setPart(next.at(-1) ?? "");
-              return next;
-            });
-            setStatus(ids.length ? ids.length + "\uAC1C \uADF8\uB8F9 " + (op === "remove" ? "\uC120\uD0DD \uD574\uC81C" : "\uC120\uD0DD") + " \xB7 \uC120\uD0DD\uD55C \uAC83\uB4E4\uC740 \uC67C\uCABD \u2018\uADF8\uB8F9\u2019\uC5D0\uC11C \uD558\uB098\uB85C \uBB36\uC744 \uC218 \uC788\uC2B5\uB2C8\uB2E4" : op === "replace" ? "\uC120\uD0DD \uD574\uC81C" : "");
-          }, follow: followCam ? [typeof values[ROOT.x] === "number" ? values[ROOT.x] : 0, 0, typeof values[ROOT.z] === "number" ? values[ROOT.z] : 0] : void 0, onRender: recording ? (c2, r2) => recorder.current?.draw(c2, r2) : void 0, running, speed, debug, poses, simulation: sim, onSelect: selectPart, onAnchor: pick ? (anchor) => {
-            updateWizard({ anchor });
-            setPick(false);
-          } : void 0, onFrame, onError: setStatus }),
+          viewsEl,
           floatOn && !p2.study && !wizard && (selectedJoints.length > 0 || selectedFree.length > 0) && /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)(FloatingPanel, { title: "\uC120\uD0DD: " + (selection.length > 1 ? selection.length + "\uAC1C" : p2.parts.find((x2) => x2.id === partId)?.name ?? ""), storeKey: "motionlab.float", onClose: () => {
             setFloatOn(false);
             setStatus("\uC120\uD0DD \uAD00\uC808 \uCC3D\uC744 \uB2EB\uC558\uC2B5\uB2C8\uB2E4. 3D \uC791\uC5C5 \uACF5\uAC04 \uC704 \u2018\uC120\uD0DD \uAD00\uC808 \uCC3D\u2019\uC73C\uB85C \uB2E4\uC2DC \uCF24 \uC218 \uC788\uC2B5\uB2C8\uB2E4.");
