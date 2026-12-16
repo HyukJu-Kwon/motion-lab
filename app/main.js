@@ -21895,19 +21895,21 @@ function AiPanel({ state }) {
         "ChatGPT \uB370\uC2A4\uD06C\uD1B1"
       ] }),
       /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("p", { className: "hint", children: [
-        "\uCC98\uC74C \uD55C \uBC88\uB9CC: \uBC1B\uC740 \uD30C\uC77C\uC744 \uC2E4\uD589 \u2192 \uB05D\uB098\uBA74 ChatGPT \uB370\uC2A4\uD06C\uD1B1 \uC571\uC744 \uAED0\uB2E4 \uCF1C\uAE30. \uC124\uC815 \u2192 MCP servers\uC5D0 ",
+        "\uCC98\uC74C \uD55C \uBC88\uB9CC: ",
+        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("b", { children: "MOTION LAB \uC124\uCE58 \uD504\uB85C\uADF8\uB7A8" }),
+        "\uC744 \uB2E4\uC2DC \uC2E4\uD589\uD574 \u2018ChatGPT \uB370\uC2A4\uD06C\uD1B1\uACFC \uC5F0\uACB0\u2019\uC744 \uCCB4\uD06C\uD558\uACE0 \uC124\uCE58 \u2192 ChatGPT \uB370\uC2A4\uD06C\uD1B1 \uC571\uC744 \uAED0\uB2E4 \uCF1C\uAE30. \uC124\uC815 \u2192 MCP servers\uC5D0 ",
         /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("code", { children: "motion-lab" }),
-        "\uC774 \uBCF4\uC774\uBA74 \uC5F0\uACB0\uB41C \uAC83\uC785\uB2C8\uB2E4. Node.js\uAC00 \uC5C6\uC73C\uBA74 \uC124\uCE58 \uD30C\uC77C\uC774 \uC54C\uC544\uC11C \uC124\uCE58\uD569\uB2C8\uB2E4."
+        "\uC774 \uBCF4\uC774\uBA74 \uC5F0\uACB0\uB41C \uAC83\uC785\uB2C8\uB2E4. Node.js\uAC00 \uC5C6\uC73C\uBA74 \uC124\uCE58 \uD504\uB85C\uADF8\uB7A8\uC774 \uC54C\uC544\uC11C \uC124\uCE58\uD569\uB2C8\uB2E4."
       ] }),
       /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "ai-row", children: [
-        local ? /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("a", { className: "ai-btn primary", href: "./MotionLab-ChatGPT-desktop.bat", download: "MotionLab-ChatGPT-desktop.bat", children: "ChatGPT \uB370\uC2A4\uD06C\uD1B1\uC6A9 \uBC1B\uAE30 (.bat)" }) : /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("span", { className: "hint", children: [
-          "\uC124\uCE58 \uD30C\uC77C\uC740 \uBAA8\uC158\uB7A9 \uD504\uB85C\uADF8\uB7A8(\uD50C\uB7EC\uADF8\uC778) \uD3F4\uB354\uC758 ",
-          /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("code", { children: "mcp\\MotionLab-ChatGPT-desktop.bat" }),
-          "\uC785\uB2C8\uB2E4."
-        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("a", { className: "ai-btn primary", href: "https://github.com/HyukJu-Kwon/motion-lab/releases/latest/download/MotionLab-Setup-1.0.0.exe", children: "\uC124\uCE58 \uD504\uB85C\uADF8\uB7A8 \uBC1B\uAE30 (.exe)" }),
         /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("a", { className: "ai-btn", href: "https://chatgpt.com/download", target: "_blank", rel: "noreferrer", children: "ChatGPT \uB370\uC2A4\uD06C\uD1B1 \uC124\uCE58" })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("p", { className: "hint", children: "Windows\uAC00 \u300CPC \uBCF4\uD638\u300D \uCC3D\uC744 \uB744\uC6B0\uBA74 [\uCD94\uAC00 \uC815\uBCF4] \u2192 [\uC2E4\uD589]\uC744 \uB204\uB974\uC138\uC694." }),
+      /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("p", { className: "hint", children: [
+        "\uC774\uBBF8 \uC124\uCE58\uD588\uB2E4\uBA74 ",
+        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("code", { children: "%LOCALAPPDATA%\\MotionLab\\MotionLab-Setup.exe" }),
+        "\uB97C \uC2E4\uD589\uD574\uB3C4 \uB429\uB2C8\uB2E4(\uC124\uC815 \u203A \uC571 \u203A MOTION LAB \u203A \uC218\uC815\uACFC \uAC19\uC74C)."
+      ] }),
       /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("details", { className: "ai-more", children: [
         /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("summary", { children: "\uC6F9 ChatGPT(chatgpt.com)\uB85C \uC4F0\uB824\uBA74" }),
         /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("p", { className: "hint", children: "\uC6F9\uC740 \uC778\uD130\uB137 \uC8FC\uC18C\uB85C\uB9CC \uC5F0\uACB0\uB429\uB2C8\uB2E4. \uBC84\uD2BC\uC744 \uB204\uB974\uBA74 \uC784\uC2DC \uC8FC\uC18C\uB97C \uB9CC\uB4E4\uC5B4 \uC90D\uB2C8\uB2E4(AI \uC11C\uBC84\uAC00 \uCF1C\uC838 \uC788\uC5B4\uC57C \uD568)." }),
